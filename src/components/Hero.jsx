@@ -2,83 +2,29 @@
   ============================================
   📄 Hero.jsx — Landing Section
   ============================================
+  - Full-bleed monochrome raytraced black hole background
   - Name: Ramakrushna Hota
-  - German title (Angehender MTSE / Fachinformatiker)
-  - German tagline
+  - German title & tagline
   - 3 action buttons: Projekte, Kontakt, Lebenslauf
-  - Starfield canvas + physics formula decorations
+  - Physics formula decorations
 */
 
-import { useEffect, useRef } from 'react';
 import OptimizedBlackHole from '@/components/ui/optimized-black-hole';
 
 function Hero() {
-  const canvasRef = useRef(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext('2d');
-
-    const resizeCanvas = () => {
-      canvas.width = canvas.parentElement.offsetWidth;
-      canvas.height = canvas.parentElement.offsetHeight;
-    };
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-
-    const stars = Array.from({ length: 220 }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      size: Math.random() * 1.6 + 0.3,
-      speed: Math.random() * 0.25 + 0.03,
-      opacity: Math.random() * 0.9 + 0.1,
-    }));
-
-    let animationId;
-    const animate = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      stars.forEach((star) => {
-        star.y -= star.speed;
-
-        if (star.y < 0) {
-          star.y = canvas.height;
-          star.x = Math.random() * canvas.width;
-        }
-
-        const twinkle = star.opacity + (Math.random() - 0.5) * 0.08;
-        ctx.beginPath();
-        ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0.05, Math.min(1, twinkle))})`;
-        ctx.fill();
-      });
-
-      animationId = requestAnimationFrame(animate);
-    };
-
-    animate();
-
-    return () => {
-      cancelAnimationFrame(animationId);
-      window.removeEventListener('resize', resizeCanvas);
-    };
-  }, []);
-
   return (
     <section id="index" className="hero">
-      <canvas ref={canvasRef} className="hero-canvas" />
+      <div className="pointer-events-none absolute inset-0 z-0">
+        <OptimizedBlackHole />
+        {/* Subtle vignette/scrim for crisp text contrast on the left */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40" />
+      </div>
 
       <div className="hero-content">
-        <div className="mb-5 flex flex-col-reverse items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <h1 className="hero-name !mb-0">
-            Ramakrushna Hota
-          </h1>
-          <div className="h-24 w-24 shrink-0 overflow-hidden rounded-full border border-[#2e2d33] shadow-[0_0_24px_rgba(159,122,234,0.2)] sm:h-28 sm:w-28">
-            <OptimizedBlackHole />
-          </div>
-        </div>
+        <h1 className="hero-name">
+          Ramakrushna Hota
+        </h1>
 
         <p className="hero-subtitle">
           Angehender Mathematisch-technischer Softwareentwickler / Fachinformatiker
@@ -102,12 +48,6 @@ function Hero() {
 
         {/*
           PHYSICS & MATH EASTER EGGS
-          ────────────────────────────
-          Formulas with deep personal meaning:
-          - Schrödinger equation (quantum mechanics)
-          - Einstein field equations (spacetime curvature = reality)
-          - Euler's identity (the most beautiful equation ever written)
-          - Schwarzschild radius (what makes a black hole)
         */}
         <div className="math-decorations">
           <span className="math-formula math-1">iℏ ∂ψ/∂t = Ĥψ</span>
