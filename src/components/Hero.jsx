@@ -16,9 +16,8 @@ function Hero() {
     <section id="index" className="hero">
       <div className="pointer-events-none absolute inset-0 z-0">
         <OptimizedBlackHole />
-        {/* Subtle vignette/scrim for crisp text contrast on the left */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40" />
+        {/* Light bottom fade into the next section */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
       </div>
 
       <div className="hero-content">
