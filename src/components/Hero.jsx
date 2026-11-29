@@ -10,6 +10,7 @@
 */
 
 import { useEffect, useRef } from 'react';
+import OptimizedBlackHole from '@/components/ui/optimized-black-hole';
 
 function Hero() {
   const canvasRef = useRef(null);
@@ -70,9 +71,14 @@ function Hero() {
       <canvas ref={canvasRef} className="hero-canvas" />
 
       <div className="hero-content">
-        <h1 className="hero-name">
-          Ramakrushna Hota
-        </h1>
+        <div className="mb-5 flex flex-col-reverse items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <h1 className="hero-name !mb-0">
+            Ramakrushna Hota
+          </h1>
+          <div className="h-24 w-24 shrink-0 overflow-hidden rounded-full border border-[#2e2d33] shadow-[0_0_24px_rgba(159,122,234,0.2)] sm:h-28 sm:w-28">
+            <OptimizedBlackHole />
+          </div>
+        </div>
 
         <p className="hero-subtitle">
           Angehender Mathematisch-technischer Softwareentwickler / Fachinformatiker
