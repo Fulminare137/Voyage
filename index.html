@@ -1,31 +1,57 @@
-<!DOCTYPE html>
-<!--
-  ============================================
-  📄 index.html — The Single HTML Entry Point
-  ============================================
-
-  In React, this is the only HTML file. React takes over from here
-  and dynamically builds the entire page using JavaScript.
-
-  KEY THINGS TO NOTICE:
-  - We load TWO fonts: "JetBrains Mono" (monospace, for that coder look)
-    and "Inter" (clean sans-serif for body text)
-  - The <div id="root"> is where React mounts your entire app
--->
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Voyage</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Fragment+Mono&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080812">
+<meta name="description" content="Ramakrushna Hota’s personal website. Software, mathematics, and cosmology.">
+<title>Ramakrushna Hota</title>
+<link rel="stylesheet" href="/src/cosmos.css">
+<script type="module" src="/src/field.js"></script>
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<header class="bar">
+  <a class="brand" href="#home" aria-label="Ramakrushna Hota, home"><span aria-hidden="true">◉</span> R. HOTA</a>
+  <nav aria-label="Main navigation"><a href="#about">About</a><a href="#cosmology">Cosmology</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+  <section class="scene intro" id="home" aria-labelledby="name">
+    <div class="content">
+      <p class="label">Software / Mathematics / Cosmology</p>
+      <h1 id="name">Ramakrushna<br><em>Hota.</em></h1>
+      <p class="description">I’m curious about how things work, from the first instructions a computer runs to how the universe began.</p>
+      <a class="scroll" href="#about"><span aria-hidden="true">↓</span> Scroll to explore</a>
+    </div>
+  </section>
+  <section class="scene about" id="about" aria-labelledby="about-title">
+    <div class="content">
+      <p class="label">About</p>
+      <h2 id="about-title">I learn by<br><em>experimenting.</em></h2>
+      <p class="description">I’m interested in software, mathematics, and the way a good explanation makes a complex idea click. I enjoy trying unfamiliar software and figuring out what makes it feel intuitive.</p>
+      <p class="description">I completed German coursework through C1.1 at the Goethe-Institut and hold a Goethe-Zertifikat B2. I hope to begin a Fachinformatiker apprenticeship in Germany in 2027.</p>
+    </div>
+  </section>
+  <section class="scene cosmos" id="cosmology" aria-labelledby="cosmos-title">
+    <div class="content">
+      <p class="label">Cosmology</p>
+      <h2 id="cosmos-title">How did it<br><em>all begin?</em></h2>
+      <p class="description">I got hooked on cosmology by reading about the beginning and possible end of the universe. I keep coming back to how gravity can turn tiny differences in density into galaxies and the filaments that connect them.</p>
+      <p class="equation" aria-label="H of t equals a dot over a">H(t) = ȧ(t) / a(t)</p>
+    </div>
+  </section>
+  <section class="scene contact" id="contact" aria-labelledby="contact-title">
+    <div class="content">
+      <p class="label">Contact</p>
+      <h2 id="contact-title">Let’s <em>talk.</em></h2>
+      <p class="description">I’d like to hear about Fachinformatiker apprenticeships in Germany.</p>
+      <a class="email" href="https://github.com/Fulminare137">Find me on GitHub</a>
+    </div>
+  </section>
+</main>
+<footer class="bar">
+  <p id="phase-label" aria-hidden="true">FIELD / GALACTIC DISK</p>
+  <button id="motion" type="button" hidden>Pause motion</button>
+</footer>
+</body>
 </html>
