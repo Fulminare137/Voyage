@@ -67,10 +67,6 @@ html { overflow-x: clip; }
   footer p { letter-spacing: 0; max-width: 46vw; }
 }
 
-.path { margin:24px 0 0; padding:0 0 0 16px; border-left:1px solid #ae87cc80; }
-.path li { margin:12px 0; padding-left:5px; }
-.path li::marker { color:var(--accent); }
-.path strong { color:var(--accent); font:14px var(--mono); }
 .email { gap:10px; border-radius:24px; padding:10px 22px; background:#ceb2f4; color:#191124; }
 .email:hover { background:#e4cef9; }
 @media(max-width:680px),(orientation:portrait){
@@ -79,8 +75,8 @@ html { overflow-x: clip; }
 }
 .bar { border:0; background:transparent; backdrop-filter:none; isolation:isolate; }
 .bar::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:rgba(18,13,32,.58); -webkit-backdrop-filter:blur(18px) saturate(135%); backdrop-filter:blur(18px) saturate(135%); }
-header.bar::before { bottom:-14px; mask-image:linear-gradient(black 65%,transparent); }
-footer.bar::before { top:-14px; mask-image:linear-gradient(transparent,black 35%); }
+header.bar::before { bottom:-64px; mask-image:linear-gradient(to bottom,#000e,#000b 28%,#0006 54%,#0002 77%,transparent); }
+footer.bar::before { top:-64px; mask-image:linear-gradient(to top,#000e,#000b 28%,#0006 54%,#0002 77%,transparent); }
 .brand { min-width:44px; min-height:44px; justify-content:center; }
 .brand img { filter:brightness(0) invert(.86) sepia(.2) saturate(2) hue-rotate(215deg); }
 .voyager { margin:20px 0 8px; font:13px/1.6 var(--mono); color:var(--accent); }
@@ -88,3 +84,10 @@ footer.bar::before { top:-14px; mask-image:linear-gradient(transparent,black 35%
 .voyager a:hover { text-decoration:underline; }
 .voyager div { font-size:clamp(17px,2vw,26px); font-variant-numeric:tabular-nums; color:var(--ink); }
 .voyager small { color:var(--muted); }
+
+.scene-info { position:relative; }
+.scene-info summary { display:flex; align-items:center; min-height:44px; padding:0 8px; cursor:pointer; color:var(--accent); }
+.scene-info summary::-webkit-details-marker { display:none; }
+.fact-card { position:absolute; right:0; bottom:calc(100% + 6px); width:min(310px,86vw); padding:18px; border:1px solid var(--line); border-radius:12px; background:#151022f5; }
+.fact-card strong { color:var(--accent); font:14px var(--mono); }
+.fact-card p { margin:8px 0 0; max-width:none; font:16px/1.5 system-ui,sans-serif; color:var(--ink); letter-spacing:normal; }

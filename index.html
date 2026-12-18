@@ -21,11 +21,6 @@
       <p class="label">Software / Mathematics / Cosmology</p>
       <h1 id="name">Ramakrushna<br><em>Hota.</em></h1>
       <p class="description">I’m curious about how things work, from the first instructions a computer runs to how the universe began.</p>
-      <aside class="voyager" aria-label="Voyager 1 distance from Earth">
-        <a href="https://ssd.jpl.nasa.gov/horizons/">VOYAGER 1 / EARTH RANGE</a>
-        <div><span aria-hidden="true">[ </span><span id="range">Loading</span><span aria-hidden="true"> ]</span></div>
-        <small>Estimated distance · NASA/JPL Horizons</small>
-      </aside>
       <a class="scroll" href="#about"><span aria-hidden="true">↓</span> Scroll to explore</a>
     </div>
   </section>
@@ -34,11 +29,6 @@
       <p class="label">About</p>
       <h2 id="about-title">I learn by<br><em>experimenting.</em></h2>
       <p class="description">I’m interested in software, mathematics, and the way a good explanation makes a complex idea click. I enjoy trying unfamiliar software and figuring out what makes it feel intuitive.</p>
-      <ul class="path" aria-label="Learning timeline">
-        <li><strong>Puri · 2021–2024</strong><br>Independent study in computing and operating systems.</li>
-        <li><strong>Bengaluru · 2025–2026</strong><br>German through C1.1 at the Goethe-Institut. B2 certified.</li>
-        <li><strong>Germany · 2027 goal</strong><br>Pursue vocational training in IT.</li>
-      </ul>
     </div>
   </section>
   <section class="scene cosmos" id="cosmology" aria-labelledby="cosmos-title">
@@ -56,12 +46,17 @@
       <h2 id="contact-title">Let’s <em>talk.</em></h2>
       <p class="description">Have a question about software, mathematics, or space? I’d love to hear from you.</p>
       <a class="email" href="mailto:Ramakrushna@duck.com"><span aria-hidden="true">✉</span> Email me</a>
+      <aside class="voyager" aria-label="Voyager 1 distance from Earth">
+        <a href="https://ssd.jpl.nasa.gov/horizons/">VOYAGER 1 / EARTH RANGE</a>
+        <div><span aria-hidden="true">[ </span><span id="range">Loading</span><span aria-hidden="true"> ]</span></div>
+        <small>Estimated distance · NASA/JPL Horizons</small>
+      </aside>
     </div>
   </section>
 </main>
 <footer class="bar">
   <p id="phase-label" aria-hidden="true">FIELD / GALACTIC DISK</p>
-  <button id="motion" type="button" hidden>Pause motion</button>
+  <details class="scene-info"><summary>ⓘ Scene info</summary><div class="fact-card"><strong id="fact-title">Galactic disk</strong><p id="scene-fact">Two winding arms share one grid of characters. Dense glyphs brighten the core while dots trace the faint outer strands.</p></div></details>
 </footer>
 <script type="module" src="/src/review.js"></script>
 <script type="module" src="/src/voyager.js"></script>

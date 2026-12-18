@@ -1,9 +1,14 @@
 const canvas = document.querySelector('#field');
 const context = canvas.getContext('2d');
-const motion = document.querySelector('#motion');
 const phaseLabel = document.querySelector('#phase-label');
 const sections = [...document.querySelectorAll('.scene')];
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
+const facts = [
+  'Two winding arms share one grid of characters. Dense glyphs brighten the core while dots trace the faint outer strands.',
+  'Four moving centers each contribute to the brightness of nearby glyphs. Where their fields overlap, separate contours appear to fuse.',
+  'Crossing wave patterns draw the filaments. Characters brighten along their curves, turning a regular grid into a web.',
+  'A ripple in the radius bends a ring into an uneven arc. The brighter characters mark its crest.',
+];
 const labels = ['GALACTIC DISK', 'MATTER IN MOTION', 'COSMIC WEB', 'DEEP FIELD'];
 const glyphs = ' .·:-=+*ox%#@';
 const palettes = [
@@ -25,7 +30,7 @@ if (context) {
   let width, height, spacingX, spacingY, cells, centers;
   let time = 0, last = 0, frame = 0, stage = 0, targetStage = 0;
   const tightness = 5.5;
-  let paused = false, pulse = null, pointer = null;
+  let pulse = null, pointer = null;
 
   function measure() {
     width = canvas.clientWidth;
@@ -55,7 +60,7 @@ if (context) {
     let index = centers.findIndex(center => center > position) - 1;
     if (index < 0) index = position >= centers.at(-1) ? centers.length - 2 : 0;
     targetStage = index + clamp((position - centers[index]) / (centers[index + 1] - centers[index]));
-    if (paused || preference.matches) {
+    if (preference.matches) {
       stage = targetStage;
       draw();
     }
@@ -71,7 +76,12 @@ if (context) {
     const centerY = height * (narrow ? 0.295 : mix(anchorY[index], anchorY[index + 1], blend));
     const scale = narrow ? Math.min(width * 0.52, height * 0.31) : Math.min(width * 0.33, height * 0.58);
     const label = 'FIELD / ' + labels[Math.round(stage)];
-    if (phaseLabel.textContent !== label) phaseLabel.textContent = label;
+    if (phaseLabel.textContent !== label) {
+      phaseLabel.textContent = label;
+      const scene = Math.round(stage);
+      document.querySelector('#fact-title').textContent = labels[scene];
+      document.querySelector('#scene-fact').textContent = facts[scene];
+    }
     const paletteMix = Math.round(blend * 10) / 10;
     const colors = palettes[index].map((color, step) =>
       `color-mix(in srgb, ${color} ${(1 - paletteMix) * 100}%, ${palettes[index + 1][step]})`);
@@ -89,7 +99,7 @@ if (context) {
     for (const cell of cells) {
       const x = (cell.x - centerX) / scale;
       const y = (cell.y - centerY) / scale;
-      const disturbance = pointer && !paused && !preference.matches
+      const disturbance = pointer && !preference.matches
         ? Math.exp(-Math.hypot(cell.x - pointer.x, cell.y - pointer.y) / 93)
         : 0;
       const dx = x + 0.11 * disturbance * Math.sin(y * 17 - time * 3);
@@ -159,23 +169,19 @@ if (context) {
   function syncMotion() {
     cancelAnimationFrame(frame);
     last = 0;
-    motion.disabled = preference.matches;
-    motion.textContent = preference.matches ? 'Reduced motion' : paused ? 'Resume motion' : 'Pause motion';
-    if (!paused && !preference.matches && !document.hidden) frame = requestAnimationFrame(tick);
+    if (!preference.matches && !document.hidden) frame = requestAnimationFrame(tick);
     else {
       pulse = null;
       draw();
     }
   }
 
-  motion.hidden = false;
-  motion.addEventListener('click', () => { paused = !paused; syncMotion(); });
   addEventListener('resize', measure);
   addEventListener('scroll', readScroll, { passive: true });
   addEventListener('pointermove', event => { pointer = { x: event.clientX, y: event.clientY }; });
   document.documentElement.addEventListener('pointerleave', () => { pointer = null; });
   addEventListener('pointerdown', event => {
-    if (paused || preference.matches || event.target.closest('a, button, label, input, summary')) return;
+    if (preference.matches || event.target.closest('a, button, label, input, summary')) return;
     pulse = { x: event.clientX, y: event.clientY, time };
   });
   document.addEventListener('visibilitychange', syncMotion);
