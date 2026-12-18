@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap');
 
-:root{color-scheme:dark;--ink:#f5f0ff;--muted:#cbc3e0;--accent:#bba6ff;--line:#a48de930;--mono:"DM Mono",monospace;--serif:"Instrument Serif",Georgia,serif}
+:root{color-scheme:dark;--ink:#f5f0ff;--muted:#cbc3e0;--accent:#ceb2f4;--line:#a48de930;--mono:"DM Mono",monospace;--serif:"Instrument Serif",Georgia,serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:#080812}
 body{margin:0;color:var(--ink);font:17px/1.65 system-ui,sans-serif}
@@ -19,7 +19,7 @@ footer p{margin:0;letter-spacing:.09em;font-size:.74rem}
 button,.email{background:#15112d;border:1px solid #bdabfc60;border-radius:5px;color:var(--ink);font:14px var(--mono);padding:10px 14px}
 button{cursor:pointer}button:disabled{cursor:default}
 button:hover:enabled,.email:hover{background:#2a1c50}
-.scene{min-height:115svh;display:flex;align-items:center;padding:100px clamp(22px,10vw,170px);position:relative}
+.scene{min-height:85svh;display:flex;align-items:center;padding:100px clamp(22px,10vw,170px);position:relative}
 .intro{min-height:100svh}
 .contact{min-height:100svh}
 .content{max-width:650px;position:relative}
@@ -65,4 +65,17 @@ html { overflow-x: clip; }
   .brand span { display: none; }
   nav { gap: 9px; }
   footer p { letter-spacing: 0; max-width: 46vw; }
+}
+
+.spiral-control { display:grid; gap:4px; max-width:250px; padding:12px 0; color:var(--accent); font:14px var(--mono); }
+.spiral-control input { width:100%; margin:0; height:32px; accent-color:var(--accent); cursor:pointer; }
+.path { margin:24px 0 0; padding:0 0 0 16px; border-left:1px solid #ae87cc80; }
+.path li { margin:12px 0; padding-left:5px; }
+.path li::marker { color:var(--accent); }
+.path strong { color:var(--accent); font:14px var(--mono); }
+.email { gap:10px; border-radius:24px; padding:10px 22px; background:#ceb2f4; color:#191124; }
+.email:hover { background:#e4cef9; }
+@media(max-width:680px),(orientation:portrait){
+.scene:not(.intro){min-height:75svh;padding-top:15svh;padding-bottom:12svh}
+.contact{padding-bottom:110px!important}
 }

@@ -21,6 +21,7 @@
       <p class="label">Software / Mathematics / Cosmology</p>
       <h1 id="name">Ramakrushna<br><em>Hota.</em></h1>
       <p class="description">I’m curious about how things work, from the first instructions a computer runs to how the universe began.</p>
+      <label class="spiral-control">Spiral tightness<input id="winding" type="range" min="1.5" max="5.5" step="0.1" value="3.1"></label>
       <a class="scroll" href="#about"><span aria-hidden="true">↓</span> Scroll to explore</a>
     </div>
   </section>
@@ -29,7 +30,11 @@
       <p class="label">About</p>
       <h2 id="about-title">I learn by<br><em>experimenting.</em></h2>
       <p class="description">I’m interested in software, mathematics, and the way a good explanation makes a complex idea click. I enjoy trying unfamiliar software and figuring out what makes it feel intuitive.</p>
-      <p class="description">I completed German coursework through C1.1 at the Goethe-Institut and hold a Goethe-Zertifikat B2. I hope to begin a Fachinformatiker apprenticeship in Germany in 2027.</p>
+      <ul class="path" aria-label="Learning timeline">
+        <li><strong>Puri · 2021–2024</strong><br>Independent study in computing and operating systems.</li>
+        <li><strong>Bengaluru · 2025–2026</strong><br>German through C1.1 at the Goethe-Institut. B2 certified.</li>
+        <li><strong>Germany · 2027 goal</strong><br>Begin a Fachinformatiker apprenticeship.</li>
+      </ul>
     </div>
   </section>
   <section class="scene cosmos" id="cosmology" aria-labelledby="cosmos-title">
@@ -38,6 +43,7 @@
       <h2 id="cosmos-title">How did it<br><em>all begin?</em></h2>
       <p class="description">I got hooked on cosmology by reading about the beginning and possible end of the universe. I keep coming back to how gravity can turn tiny differences in density into galaxies and the filaments that connect them.</p>
       <p class="equation" aria-label="H of t equals a dot over a">H(t) = ȧ(t) / a(t)</p>
+      <details><summary>What does this equation measure?</summary><p class="description">The scale factor a(t) tracks how distances grow as the universe expands. Dividing its rate of change by its current value gives the fractional expansion rate.</p></details>
     </div>
   </section>
   <section class="scene contact" id="contact" aria-labelledby="contact-title">
@@ -45,7 +51,7 @@
       <p class="label">Contact</p>
       <h2 id="contact-title">Let’s <em>talk.</em></h2>
       <p class="description">I’d like to hear about Fachinformatiker apprenticeships in Germany.</p>
-      <a class="email" href="mailto:Ramakrushna@duck.com">Ramakrushna@duck.com</a>
+      <a class="email" href="mailto:Ramakrushna@duck.com"><span aria-hidden="true">✉</span> Email me</a>
     </div>
   </section>
 </main>
@@ -53,5 +59,6 @@
   <p id="phase-label" aria-hidden="true">FIELD / GALACTIC DISK</p>
   <button id="motion" type="button" hidden>Pause motion</button>
 </footer>
+<script type="module" src="/src/review.js"></script>
 </body>
 </html>

@@ -24,6 +24,12 @@ const seedAt = (x, y) => {
 if (context) {
   let width, height, spacingX, spacingY, cells, centers;
   let time = 0, last = 0, frame = 0, stage = 0, targetStage = 0;
+  const slider = document.querySelector('#winding');
+  let tightness = slider.valueAsNumber;
+  slider.addEventListener('input', () => {
+    tightness = slider.valueAsNumber;
+    if (paused || preference.matches) draw();
+  });
   let paused = false, pulse = null, pointer = null;
 
   function measure() {
@@ -45,6 +51,7 @@ if (context) {
       }
     }
     centers = sections.map(section => section.offsetTop + (section.offsetHeight - height) / 2);
+    centers[centers.length - 1] = document.documentElement.scrollHeight - height;
     readScroll();
   }
 
@@ -73,7 +80,7 @@ if (context) {
     const paletteMix = Math.round(blend * 10) / 10;
     const colors = palettes[index].map((color, step) =>
       `color-mix(in srgb, ${color} ${(1 - paletteMix) * 100}%, ${palettes[index + 1][step]})`);
-    const warm = ['#442643', '#813858', '#be5664', '#ec8363', '#ffc68c', '#fff3de'];
+    const orchid = ['#392849', '#59406e', '#805996', '#af84c6', '#dfbdec', '#fff7ff'];
     const cool = ['#372866', '#50418c', '#666ac2', '#9299ed', '#cec7ff', '#fffaff'];
     const rotation = time * 0.17 + stage * 1.35;
     const turn = time * 0.40 + stage;
@@ -105,7 +112,7 @@ if (context) {
       if (index === 0 && radius < 1.65) {
         const r = Math.hypot(dx, dy * 0.87);
         const azimuth = Math.atan2(dy * 0.87, dx);
-        const winding = azimuth + 3.1 * Math.log(0.22 + r) - rotation * 0.44;
+        const winding = azimuth + tightness * Math.log(0.22 + r) - rotation * 0.44;
         const knots = Math.sin(dx * 32 + Math.cos(dy * 19)) * Math.cos(dy * 27 - dx * 11);
         const phase = winding + 0.14 * Math.sin(azimuth * 3 + r * 6) + 0.08 * knots;
         const arm = Math.abs(Math.cos(phase));
@@ -136,7 +143,7 @@ if (context) {
       if (intensity < 0.075) continue;
       const level = clamp(intensity, 0, 0.999);
       const shade = Math.floor(level * colors.length);
-      const galaxyColor = cell.seed < tint ? warm[shade] : cool[shade];
+      const galaxyColor = cell.seed < tint ? orchid[shade] : cool[shade];
       context.fillStyle = index === 0 && cell.seed > blend ? galaxyColor : colors[shade];
       context.fillText(glyphs[Math.max(1, Math.floor(level * glyphs.length))], cell.x, cell.y);
     }
@@ -173,7 +180,7 @@ if (context) {
   addEventListener('pointermove', event => { pointer = { x: event.clientX, y: event.clientY }; });
   document.documentElement.addEventListener('pointerleave', () => { pointer = null; });
   addEventListener('pointerdown', event => {
-    if (paused || preference.matches || event.target.closest('a, button')) return;
+    if (paused || preference.matches || event.target.closest('a, button, label, input, summary')) return;
     pulse = { x: event.clientX, y: event.clientY, time };
   });
   document.addEventListener('visibilitychange', syncMotion);
