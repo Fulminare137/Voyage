@@ -35,14 +35,34 @@ h1 em,h2 em{font-weight:400;color:var(--accent)}
 .scroll span{color:var(--accent);font-size:22px}
 .equation{letter-spacing:.12em}
 .email{display:inline-flex;align-items:center;min-height:44px}
-@media(max-width:680px){
-  .scene{min-height:106svh;align-items:end;padding-bottom:100px}
+@media(max-width:680px), (orientation:portrait){
+  .scene{min-height:106svh;align-items:end;padding:49svh 7vw max(85px,10svh)}
   .intro,.contact{min-height:100svh}
   .about .content{margin-left:0}
-  h1{font-size:clamp(54px,15vw,98px)}
-  h2{font-size:clamp(50px,13vw,92px)}
+  h1{font-size:min(15vw,11svh,108px)}
+  h2{font-size:min(13vw,9svh,92px)}
   nav{font-size:12px}
   .content::before{inset:-35px -15px;background:radial-gradient(ellipse,#080812f2 12%,#080812d7 52%,transparent 78%)}
   footer p{font-size:.68rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+html { overflow-x: clip; }
+.scene { overflow: clip; }
+@media (orientation: portrait), (max-width: 680px) {
+  .content { width: 100%; margin-inline: auto; }
+  .description { max-width: 38rem; margin: 16px 0; font-size: clamp(16px, 2.3vw, 19px); }
+  .label { font-size: clamp(12px, 1.8vw, 14px); letter-spacing: .08em; margin-bottom: 14px; }
+  .bar { padding-inline: 4vw; }
+  header { min-height: 56px; }
+  footer { padding-bottom: env(safe-area-inset-bottom); }
+  nav a, .brand, .scroll { display: inline-flex; align-items: center; min-height: 44px; }
+  button { min-height: 44px; padding-inline: 10px; }
+  .brand { font-size: 12px; gap: 5px; }
+  .content::before { background: radial-gradient(ellipse, #080812f7 20%, #080812cb 56%, transparent 77%); }
+}
+@media (max-width: 370px) {
+  .brand span { display: none; }
+  nav { gap: 9px; }
+  footer p { letter-spacing: 0; max-width: 46vw; }
+}
