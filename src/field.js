@@ -24,12 +24,7 @@ const seedAt = (x, y) => {
 if (context) {
   let width, height, spacingX, spacingY, cells, centers;
   let time = 0, last = 0, frame = 0, stage = 0, targetStage = 0;
-  const slider = document.querySelector('#winding');
-  let tightness = slider.valueAsNumber;
-  slider.addEventListener('input', () => {
-    tightness = slider.valueAsNumber;
-    if (paused || preference.matches) draw();
-  });
+  const tightness = 5.5;
   let paused = false, pulse = null, pointer = null;
 
   function measure() {

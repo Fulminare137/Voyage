@@ -67,8 +67,6 @@ html { overflow-x: clip; }
   footer p { letter-spacing: 0; max-width: 46vw; }
 }
 
-.spiral-control { display:grid; gap:4px; max-width:250px; padding:12px 0; color:var(--accent); font:14px var(--mono); }
-.spiral-control input { width:100%; margin:0; height:32px; accent-color:var(--accent); cursor:pointer; }
 .path { margin:24px 0 0; padding:0 0 0 16px; border-left:1px solid #ae87cc80; }
 .path li { margin:12px 0; padding-left:5px; }
 .path li::marker { color:var(--accent); }
@@ -79,3 +77,14 @@ html { overflow-x: clip; }
 .scene:not(.intro){min-height:75svh;padding-top:15svh;padding-bottom:12svh}
 .contact{padding-bottom:110px!important}
 }
+.bar { border:0; background:transparent; backdrop-filter:none; isolation:isolate; }
+.bar::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:rgba(18,13,32,.58); -webkit-backdrop-filter:blur(18px) saturate(135%); backdrop-filter:blur(18px) saturate(135%); }
+header.bar::before { bottom:-14px; mask-image:linear-gradient(black 65%,transparent); }
+footer.bar::before { top:-14px; mask-image:linear-gradient(transparent,black 35%); }
+.brand { min-width:44px; min-height:44px; justify-content:center; }
+.brand img { filter:brightness(0) invert(.86) sepia(.2) saturate(2) hue-rotate(215deg); }
+.voyager { margin:20px 0 8px; font:13px/1.6 var(--mono); color:var(--accent); }
+.voyager a { letter-spacing:.1em; }
+.voyager a:hover { text-decoration:underline; }
+.voyager div { font-size:clamp(17px,2vw,26px); font-variant-numeric:tabular-nums; color:var(--ink); }
+.voyager small { color:var(--muted); }

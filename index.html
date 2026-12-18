@@ -12,7 +12,7 @@
 <body>
 <canvas id="field" aria-hidden="true"></canvas>
 <header class="bar">
-  <a class="brand" href="#home" aria-label="Ramakrushna Hota, home"><span aria-hidden="true">◉</span> R. HOTA</a>
+  <a class="brand" href="#home" aria-label="Ramakrushna Hota, home"><img src="/src/assets/star.png" width="32" height="32" alt=""></a>
   <nav aria-label="Main navigation"><a href="#about">About</a><a href="#cosmology">Cosmology</a><a href="#contact">Contact</a></nav>
 </header>
 <main>
@@ -21,7 +21,11 @@
       <p class="label">Software / Mathematics / Cosmology</p>
       <h1 id="name">Ramakrushna<br><em>Hota.</em></h1>
       <p class="description">I’m curious about how things work, from the first instructions a computer runs to how the universe began.</p>
-      <label class="spiral-control">Spiral tightness<input id="winding" type="range" min="1.5" max="5.5" step="0.1" value="3.1"></label>
+      <aside class="voyager" aria-label="Voyager 1 distance from Earth">
+        <a href="https://ssd.jpl.nasa.gov/horizons/">VOYAGER 1 / EARTH RANGE</a>
+        <div><span aria-hidden="true">[ </span><span id="range">Loading</span><span aria-hidden="true"> ]</span></div>
+        <small>Estimated distance · NASA/JPL Horizons</small>
+      </aside>
       <a class="scroll" href="#about"><span aria-hidden="true">↓</span> Scroll to explore</a>
     </div>
   </section>
@@ -33,7 +37,7 @@
       <ul class="path" aria-label="Learning timeline">
         <li><strong>Puri · 2021–2024</strong><br>Independent study in computing and operating systems.</li>
         <li><strong>Bengaluru · 2025–2026</strong><br>German through C1.1 at the Goethe-Institut. B2 certified.</li>
-        <li><strong>Germany · 2027 goal</strong><br>Begin a Fachinformatiker apprenticeship.</li>
+        <li><strong>Germany · 2027 goal</strong><br>Pursue vocational training in IT.</li>
       </ul>
     </div>
   </section>
@@ -50,7 +54,7 @@
     <div class="content">
       <p class="label">Contact</p>
       <h2 id="contact-title">Let’s <em>talk.</em></h2>
-      <p class="description">I’d like to hear about Fachinformatiker apprenticeships in Germany.</p>
+      <p class="description">Have a question about software, mathematics, or space? I’d love to hear from you.</p>
       <a class="email" href="mailto:Ramakrushna@duck.com"><span aria-hidden="true">✉</span> Email me</a>
     </div>
   </section>
@@ -60,5 +64,6 @@
   <button id="motion" type="button" hidden>Pause motion</button>
 </footer>
 <script type="module" src="/src/review.js"></script>
+<script type="module" src="/src/voyager.js"></script>
 </body>
 </html>
